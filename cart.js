@@ -6,22 +6,28 @@ const cart = [
 
 function calculateTotal(cartItems) {
   let total = 0;
-  for (let i = 0; i <= cartItems.length; i++) { // Bug: <= should be <
+  for (let i = 0; i < cartItems.length; i++) { // Bug: <= should be <
       total += cartItems[i].price; // Bug: cartItems[i] is undefined on the last iteration
   }
   return total;
 }
 
 function applyDiscount(total, discountRate) {
+  if(typeof discountRate !== "number" || discountRate < 0 || discountRate >= 1) {
+    return total;
+  }
   return total - total * discountRate; // Bug: Missing validation for discountRate
 }
 
 function generateReceipt(cartItems, total) {
-  let receipt = "Items:\n";
+  let receipt = `Items:\n`;
+  if (cartItems.length === 0) {
+    receipt = `Add Items to your cart to continue`
+  }
   cartItems.forEach(item => {
       receipt += `${item.name}: $${item.price}\n`;
   });
-  receipt += `Total: $${total.toFixed(2)}`; // Bug: total may not be a number
+  receipt += `\nTotal: $${total.toFixed(2)}`; // Bug: total may not be a number
   return receipt;
 }
 
